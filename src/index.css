@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "tailwindcss/theme" layer(theme);
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+@theme {
+  --color-navy:      #1e2e4f;
+  --color-navy-deep: #141d30;
+  --color-silver:    #dcdcda;
+  --color-silver-d:  #b8b8b5;
+  --color-cream:     #f7f6f2;
+  --color-ink:       #1a1a1a;
+  --color-muted:     #7a7a78;
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-body:    "Outfit", sans-serif;
+}
+
+:root {
+  --navy:        #1e2e4f;
+  --navy-deep:   #141d30;
+  --navy-08:     rgba(30, 46, 79, 0.08);
+  --navy-12:     rgba(30, 46, 79, 0.12);
+  --silver:      #dcdcda;
+  --silver-d:    #b8b8b5;
+  --cream:       #f7f6f2;
+  --white:       #ffffff;
+  --ink:         #1a1a1a;
+  --muted:       #7a7a78;
+  --muted-light: rgba(220, 220, 218, 0.50);
+  --surface:     rgba(30, 46, 79, 0.06);
+  --border:      rgba(30, 46, 79, 0.10);
+  --border-dark: rgba(220, 220, 218, 0.10);
+  --gradient:    linear-gradient(135deg, #1e2e4f 0%, #2e4a7a 60%, #8a9db5 100%);
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  background: var(--navy-deep);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.accent-gradient { background: var(--gradient); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy-deep); }
+::-webkit-scrollbar-thumb { background: rgba(220, 220, 218, 0.15); }
+
+::selection { background: rgba(30, 46, 79, 0.25); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
