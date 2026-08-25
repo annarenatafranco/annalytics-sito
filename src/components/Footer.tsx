@@ -1,5 +1,5 @@
-import AnnalyticLogo from "./ui/AnnalyticLogo";
-import Marquee from "./ui/Marquee";
+import logoLungoGrigio from "../assets/logo/annalytics-logo-lungo-grigio.png";
+import NetworkBackground from "./ui/NetworkBackground";
 import { CONTACTS } from "../data/content";
 
 const NAV_ITEMS = [
@@ -34,7 +34,9 @@ export default function Footer() {
     textTransform: "uppercase",
     letterSpacing: "0.12em",
     padding: "1rem 2.5rem",
-    background: "var(--silver)",
+    background: "rgba(220,220,218,0.85)",
+    backdropFilter: "blur(20px)",
+    border: "1px solid rgba(30,46,79,0.15)",
     color: "var(--navy)",
     cursor: "none",
     transition: "background 0.2s",
@@ -43,7 +45,7 @@ export default function Footer() {
 
   return (
     <footer style={footerStyle}>
-      <Marquee items={["DATI", "ALGORITMI", "SOLUZIONI", "ANNALYTICS"]} variant="footer" duration={55} />
+      <NetworkBackground variant="dark" density="prominent" />
 
       <div style={{ position: "relative", zIndex: 10, textAlign: "center", marginBottom: "6rem", padding: "0 1.5rem" }}>
         <p className="font-body" style={{ fontSize: "11px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.22em", color: "var(--muted-light)", marginBottom: "1.75rem" }}>05 — Inizia ora</p>
@@ -51,11 +53,11 @@ export default function Footer() {
           Trasforma i tuoi dati<br />in <em style={{ fontStyle: "italic", color: "#ffffff" }}>risultati concreti</em>
         </h2>
         <p className="font-body" style={{ fontWeight: 300, fontSize: "0.875rem", color: "var(--muted-light)", maxWidth: "24rem", margin: "0 auto 2.5rem", lineHeight: 1.8 }}>Prima analisi gratuita. Senza vincoli.</p>
-        <a href={"mailto:" + CONTACTS.email} className="font-body" style={btnStyle} onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = "#ffffff"; }} onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = "var(--silver)"; }}>Prenota analisi gratuita</a>
+        <a href={"mailto:" + CONTACTS.email} className="font-body" style={btnStyle} onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.95)"; }} onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(220,220,218,0.85)"; }}>Prenota analisi gratuita</a>
       </div>
 
       <div style={{ position: "relative", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1.5rem", padding: "2rem 3rem 0", borderTop: "1px solid var(--border-dark)" }}>
-        <AnnalyticLogo variant="silver" size="sm" />
+        <img src={logoLungoGrigio} alt="Annalytics" style={{ height: 34, width: "auto", display: "block" }} />
         <nav style={{ display: "flex", gap: "1.75rem" }}>
           {NAV_ITEMS.map((item) => (
             <button key={item.id} onClick={() => goTo(item.id)} className="font-body" style={{ fontWeight: 500, fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.10em", color: "var(--muted-light)", cursor: "none", background: "none", border: "none", transition: "color 0.2s" }} onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "var(--silver)"; }} onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "var(--muted-light)"; }}>{item.label}</button>

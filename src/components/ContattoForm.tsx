@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeader from "./ui/SectionHeader";
 import Field from "./ui/Field";
+import NetworkBackground from "./ui/NetworkBackground";
 import { CONTACTS, FORM_SERVICES } from "../data/content";
 
 export default function ContattoForm() {
@@ -11,12 +12,13 @@ export default function ContattoForm() {
     e.preventDefault();
     setStatus("loading");
     try {
-      const res = await fetch("https://formspree.io/f/SOSTITUISCI", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: new FormData(e.currentTarget),
         headers: { Accept: "application/json" },
       });
-      setStatus(res.ok ? "success" : "error");
+      const data = await res.json();
+      setStatus(res.ok && data.success ? "success" : "error");
     } catch {
       setStatus("error");
     }
@@ -25,10 +27,11 @@ export default function ContattoForm() {
   return (
     <section
       id="contatti"
-      className="py-20 md:py-28 px-6 md:px-12 lg:px-16"
+      className="relative py-20 md:py-28 px-6 md:px-12 lg:px-16"
       style={{ background: "var(--cream)", borderTop: "1px solid var(--border)" }}
     >
-      <div className="max-w-[1100px] mx-auto">
+      <NetworkBackground variant="light" />
+      <div className="relative z-10 max-w-[1100px] mx-auto">
         <SectionHeader
           index="06" label="Contatti"
           heading="Parliamo dei <em>tuoi dati</em>"
@@ -76,6 +79,8 @@ export default function ContattoForm() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
+            <input type="hidden" name="access_key" value="c39d6be8-b639-48ec-b12b-43eda1d07f33" />
+
             <div className="grid grid-cols-2 gap-4">
               <Field label="Nome e Cognome *" name="nome" placeholder="Mario Rossi" required />
               <Field label="Azienda"          name="azienda" placeholder="Nome azienda" />
@@ -102,8 +107,9 @@ export default function ContattoForm() {
               disabled={status === "loading" || status === "success"}
               style={{ cursor: "none" }}
               className="font-body font-semibold text-xs uppercase tracking-[0.12em]
-                         bg-navy text-silver px-8 py-4 self-start rounded-none
-                         hover:bg-navy-deep hover:-translate-y-[1px] transition-all duration-200
+                         text-silver px-8 py-4 self-start rounded-none
+                         border border-[rgba(255,255,255,0.15)] bg-[rgba(27,42,74,0.85)] backdrop-blur-[20px]
+                         hover:bg-[rgba(20,29,48,0.92)] hover:-translate-y-[1px] transition-all duration-200
                          disabled:opacity-50"
             >
               {status === "loading" ? "Invio in corso…" : "Invia messaggio"}

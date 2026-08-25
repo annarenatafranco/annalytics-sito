@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import AnnalyticLogo from "./ui/AnnalyticLogo";
+import logoCortoGrigio from "../assets/logo/annalytics-logo-corto-grigio.png";
 
 const LINKS = [
   { label: "Servizi",    id: "servizi" },
@@ -47,17 +47,17 @@ export default function Navbar() {
   return (
     <>
       <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, display: "flex", justifyContent: "center", paddingTop: "1.25rem", padding: "1.25rem 1rem 0" }}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem", border: "1px solid var(--border)", padding: "0.375rem 0.5rem", backdropFilter: "blur(20px)", background: scrolled ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.75)", boxShadow: scrolled ? "0 4px 24px rgba(30,46,79,0.08)" : "none", transition: "all 0.3s" }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem", border: "1px solid var(--border-dark)", padding: "0.375rem 0.5rem", backdropFilter: "blur(20px)", background: scrolled ? "rgba(27,42,74,0.92)" : "rgba(27,42,74,0.75)", boxShadow: scrolled ? "0 4px 24px rgba(30,46,79,0.08)" : "none", transition: "all 0.3s" }}>
           <button onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }} style={{ cursor: "none", padding: "0.375rem 0.75rem", background: "none", border: "none" }}>
-            <AnnalyticLogo variant="navy" size="sm" />
+            <img src={logoCortoGrigio} alt="Annalytics" style={{ height: 38, width: "auto", display: "block" }} />
           </button>
 
-          <div style={{ width: 1, height: 16, background: "var(--border)", margin: "0 0.25rem" }} />
+          <div style={{ width: 1, height: 16, background: "var(--border-dark)", margin: "0 0.25rem" }} />
 
           {/* Link centrali — visibili solo da lg in su */}
           <div className="hidden lg:flex" style={{ alignItems: "center", gap: "0.25rem" }}>
             {LINKS.map((l) => (
-              <button key={l.id} onClick={() => scrollTo(l.id)} style={{ cursor: "none", background: "none", border: "none", padding: "0.5rem 1rem", fontFamily: "Outfit, sans-serif", fontSize: "0.875rem", fontWeight: 400, color: "var(--muted)", transition: "color 0.2s, background 0.2s", borderRadius: 0, whiteSpace: "nowrap" }} onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "var(--navy)"; (e.currentTarget as HTMLButtonElement).style.background = "var(--surface)"; }} onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "var(--muted)"; (e.currentTarget as HTMLButtonElement).style.background = "none"; }}>
+              <button key={l.id} onClick={() => scrollTo(l.id)} style={{ cursor: "none", background: "none", border: "none", padding: "0.5rem 1rem", fontFamily: "Outfit, sans-serif", fontSize: "0.875rem", fontWeight: 400, color: "var(--muted-light)", transition: "color 0.2s, background 0.2s", borderRadius: 0, whiteSpace: "nowrap" }} onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "var(--silver)"; (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.08)"; }} onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "var(--muted-light)"; (e.currentTarget as HTMLButtonElement).style.background = "none"; }}>
                 {l.label}
               </button>
             ))}
@@ -74,22 +74,22 @@ export default function Navbar() {
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               {menuOpen ? (
                 <>
-                  <line x1="3" y1="3" x2="15" y2="15" stroke="var(--navy)" strokeWidth="1.5" />
-                  <line x1="15" y1="3" x2="3" y2="15" stroke="var(--navy)" strokeWidth="1.5" />
+                  <line x1="3" y1="3" x2="15" y2="15" stroke="var(--silver)" strokeWidth="1.5" />
+                  <line x1="15" y1="3" x2="3" y2="15" stroke="var(--silver)" strokeWidth="1.5" />
                 </>
               ) : (
                 <>
-                  <line x1="2" y1="5" x2="16" y2="5" stroke="var(--navy)" strokeWidth="1.5" />
-                  <line x1="2" y1="9" x2="16" y2="9" stroke="var(--navy)" strokeWidth="1.5" />
-                  <line x1="2" y1="13" x2="16" y2="13" stroke="var(--navy)" strokeWidth="1.5" />
+                  <line x1="2" y1="5" x2="16" y2="5" stroke="var(--silver)" strokeWidth="1.5" />
+                  <line x1="2" y1="9" x2="16" y2="9" stroke="var(--silver)" strokeWidth="1.5" />
+                  <line x1="2" y1="13" x2="16" y2="13" stroke="var(--silver)" strokeWidth="1.5" />
                 </>
               )}
             </svg>
           </button>
 
-          <div style={{ width: 1, height: 16, background: "var(--border)", margin: "0 0.25rem" }} />
+          <div style={{ width: 1, height: 16, background: "var(--border-dark)", margin: "0 0.25rem" }} />
 
-          <button onClick={() => { setMenuOpen(false); scrollTo("contatti"); }} style={{ cursor: "none", background: "var(--navy)", color: "var(--silver)", border: "none", padding: "0.5rem 1rem", fontFamily: "Outfit, sans-serif", fontSize: "0.875rem", fontWeight: 600, transition: "background 0.2s", borderRadius: 0, whiteSpace: "nowrap" }} onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "var(--navy-deep)"; }} onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "var(--navy)"; }}>
+          <button onClick={() => { setMenuOpen(false); scrollTo("contatti"); }} style={{ cursor: "none", background: "rgba(220,220,218,0.85)", backdropFilter: "blur(20px)", border: "1px solid rgba(30,46,79,0.15)", color: "var(--navy)", padding: "0.5rem 1rem", fontFamily: "Outfit, sans-serif", fontSize: "0.875rem", fontWeight: 600, transition: "background 0.2s", borderRadius: 0, whiteSpace: "nowrap" }} onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.95)"; }} onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(220,220,218,0.85)"; }}>
             Analisi gratuita
           </button>
         </div>

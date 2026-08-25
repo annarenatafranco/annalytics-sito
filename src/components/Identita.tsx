@@ -1,13 +1,15 @@
 import { motion } from "framer-motion";
 import AnnalyticLogo from "./ui/AnnalyticLogo";
+import SectionBackground from "./ui/SectionBackground";
 import { IDENTITY_PARAGRAPHS, IDENTITY_STATS, IDENTITY_PILLS } from "../data/content";
 
 export default function Identita() {
   return (
-    <section id="identita" className="grid grid-cols-1 lg:grid-cols-2" style={{ background: "var(--navy)" }}>
+    <section id="identita" className="relative grid grid-cols-1 lg:grid-cols-2" style={{ background: "var(--navy)" }}>
+      <SectionBackground variant="dark" />
       {/* Colonna sinistra — visual */}
       <div
-        className="flex flex-col items-center justify-center gap-12 p-16 lg:p-20"
+        className="relative z-10 flex flex-col items-center justify-center gap-12 p-16 lg:p-20"
         style={{ borderBottom: "1px solid var(--border-dark)" }}
       >
         <AnnalyticLogo variant="silver" size="lg" mark className="w-full max-w-[220px]" />
@@ -36,7 +38,7 @@ export default function Identita() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
-        className="flex flex-col justify-center p-12 md:p-16 lg:p-20"
+        className="relative z-10 flex flex-col justify-center p-12 md:p-16 lg:p-20"
         style={{ borderLeft: "1px solid var(--border-dark)" }}
       >
         <p className="font-body text-[11px] font-medium uppercase tracking-[0.22em] mb-6 flex items-center gap-3"

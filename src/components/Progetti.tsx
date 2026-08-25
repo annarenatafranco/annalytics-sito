@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import SectionHeader from "./ui/SectionHeader";
+import NetworkBackground from "./ui/NetworkBackground";
 import { PROJECTS } from "../data/content";
 
 export default function Progetti() {
@@ -13,14 +14,15 @@ export default function Progetti() {
   return (
     <section
       id="progetti"
-      className="py-20 md:py-28 px-6 md:px-12 lg:px-16"
+      className="relative py-20 md:py-28 px-6 md:px-12 lg:px-16"
       style={{
         background: "var(--cream)",
         borderTop: "1px solid var(--border)",
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <div className="max-w-[1100px] mx-auto">
+      <NetworkBackground variant="light" />
+      <div className="relative z-10 max-w-[1100px] mx-auto">
         <SectionHeader
           index="02" label="Progetti"
           heading="Cosa ho già <em>costruito</em>"

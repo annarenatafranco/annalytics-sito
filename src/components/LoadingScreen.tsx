@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import logoLungoGrigio from "../assets/logo/annalytics-logo-lungo-grigio.png";
 
 const WORDS = ["Dati.", "Algoritmi.", "Soluzioni."];
 
@@ -43,14 +44,14 @@ export default function LoadingScreen({ onComplete }: Props) {
     >
       {/* Top row */}
       <div className="flex justify-between items-start">
-        <motion.span
+        <motion.img
+          src={logoLungoGrigio}
+          alt="Annalytics"
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="font-body text-xs text-muted uppercase tracking-[0.35em]"
-        >
-          Annalytics
-        </motion.span>
+          style={{ height: 30, width: "auto", display: "block" }}
+        />
         <span className="font-body text-xs text-muted">
           {new Date().getFullYear()}
         </span>

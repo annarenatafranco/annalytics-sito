@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import SectionHeader from "./ui/SectionHeader";
+import NetworkBackground from "./ui/NetworkBackground";
+import annaFoto from "../assets/foto/anna-fondatrice.jpg";
 import { QUOTE, MVV, FOUNDER } from "../data/content";
 
 export default function Fondatrice() {
@@ -13,20 +15,21 @@ export default function Fondatrice() {
   return (
     <section
       id="fondatrice"
-      className="py-20 md:py-28 px-6 md:px-12 lg:px-16"
+      className="relative py-20 md:py-28 px-6 md:px-12 lg:px-16"
       style={{
         background: "var(--cream)",
         borderTop: "1px solid var(--border)",
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <div className="max-w-[1100px] mx-auto">
+      <NetworkBackground variant="light" />
+      <div className="relative z-10 max-w-[1100px] mx-auto">
         <SectionHeader
           index="04" label="Fondatrice"
           heading="La persona <em>dietro i dati</em>"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-16 items-start">
           {/* Colonna sinistra — citazione + MVV */}
           <motion.div {...fadeUp(0)}>
             <span className="font-display text-3xl text-navy mb-4 block select-none">—</span>
@@ -50,6 +53,13 @@ export default function Fondatrice() {
 
           {/* Colonna destra — bio fondatrice */}
           <motion.div {...fadeUp(0.15)}>
+            <img
+              src={annaFoto}
+              alt={FOUNDER.name}
+              className="rounded-none mb-6"
+              style={{ width: 140, height: "auto", border: "1px solid var(--navy)", display: "block" }}
+            />
+
             <h3 className="font-display text-2xl text-navy mb-1">{FOUNDER.name}</h3>
             <p className="font-body text-xs uppercase tracking-wide text-muted mb-8">
               {FOUNDER.credentials}
@@ -72,7 +82,7 @@ export default function Fondatrice() {
             <button
               onClick={() => document.getElementById("contatti")?.scrollIntoView({ behavior: "smooth" })}
               style={{ cursor: "none" }}
-              className="font-body font-semibold text-sm uppercase tracking-[0.1em] bg-navy text-silver px-8 py-4 rounded-none hover:bg-navy-deep transition-colors duration-200"
+              className="font-body font-semibold text-sm uppercase tracking-[0.1em] text-silver px-8 py-4 rounded-none border border-[rgba(255,255,255,0.15)] bg-[rgba(27,42,74,0.85)] backdrop-blur-[20px] hover:bg-[rgba(20,29,48,0.92)] transition-all duration-200"
             >
               Scrivimi
             </button>
