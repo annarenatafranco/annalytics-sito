@@ -7,7 +7,7 @@ import { SERVICES } from "../data/content";
 export default function Servizi() {
   return (
     <section id="servizi" className="relative py-20 md:py-28 px-6 md:px-12 lg:px-16"
-             style={{ background: "var(--white, #fff)" }}>
+             style={{ background: "var(--cream)" }}>
       <NetworkBackground variant="light" />
       <div className="relative z-10 max-w-[1100px] mx-auto">
         <SectionHeader
@@ -24,7 +24,7 @@ export default function Servizi() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.08, ease: [0.25, 0.1, 0.25, 1] }}
-              className="group relative grid grid-cols-[auto_1fr] sm:grid-cols-[56px_1.2fr_2fr_auto]
+              className="group relative grid grid-cols-[auto_1fr] sm:grid-cols-[56px_1.2fr_3fr]
                          items-baseline gap-x-4 gap-y-3 sm:gap-6 md:gap-10 py-8 md:py-9
                          transition-colors duration-300 hover:bg-[#f7f6f2]"
               style={{
@@ -45,12 +45,13 @@ export default function Servizi() {
                 {svc.name}
               </h3>
 
-              <p className="col-span-2 sm:col-span-1 font-body font-light text-sm text-muted leading-relaxed">
-                {svc.desc}
-              </p>
-
-              <div className="col-span-2 sm:col-span-1 self-start flex flex-wrap gap-2 justify-start sm:justify-end items-start" style={{ marginTop: 0 }}>
-                {svc.tags.map(t => <Tag key={t}>{t}</Tag>)}
+              <div className="col-span-2 sm:col-span-1">
+                <p className="font-body font-light text-sm text-muted leading-relaxed">
+                  {svc.desc}
+                </p>
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {svc.tags.map(t => <Tag key={t}>{t}</Tag>)}
+                </div>
               </div>
             </motion.div>
           ))}

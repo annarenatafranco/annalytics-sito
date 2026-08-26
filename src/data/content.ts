@@ -12,23 +12,23 @@ export const HERO_STATS = [
 
 export const SERVICES = [
   {
-    id: "001", name: "Automazione dei Processi", tags: ["Workflow & API", "Lettura documenti (OCR)", "Ottimizzazione ordini"],
+    id: "001", name: "Automazione dei Processi", tags: ["Workflow & API", "Lettura documenti (OCR)", "Ottimizzazione ordini", "Assistenti AI documentali"],
     desc: "Elimino le attività ripetitive che consumano tempo senza creare valore: dall'aggiornamento automatico dei report alla sincronizzazione tra gestionali e fogli di calcolo, fino all'invio di alert intelligenti quando un KPI supera una soglia critica. L'automazione copre anche la lettura automatica di documenti come i DDT e la pianificazione produttiva. Sviluppo inoltre algoritmi che calcolano il momento e la quantità ottimale per ogni ordine ai fornitori, bilanciando costi di stoccaggio, rischio di rottura stock e variabilità della domanda — per meno capitale immobilizzato in magazzino, meno emergenze, meno sprechi. Ogni automazione viene progettata attorno ai tuoi flussi esistenti, senza stravolgere i processi che già funzionano, e si adatta automaticamente ai cambiamenti stagionali e di mercato.",
   },
   {
-    id: "002", name: "Consulenza Strategica e Formazione", tags: ["Strategia", "Roadmap", "Formazione aziendale"],
+    id: "002", name: "Consulenza Strategica e Formazione", tags: ["Strategia", "Roadmap", "Formazione aziendale", "AI Generativa"],
     desc: "Prima di scrivere una riga di codice, capisco a fondo la tua azienda. Ti affianco nell'identificare le aree dove i dati possono fare la differenza, nel definire una roadmap realistica e nel costruire una cultura data-driven nel tuo team. Non vendo soluzioni preconfezionate: ogni progetto parte da un ascolto genuino della tua realtà operativa. Offro anche percorsi di formazione pratica per avvicinare il tuo team all'AI generativa, calibrati sul livello tecnico dell'azienda — dalle basi per chi parte da zero a percorsi avanzati per chi vuole integrarla nei propri flussi di lavoro.",
   },
   {
-    id: "003", name: "Agenti AI Vocali e Conversazionali", tags: ["Chiama OK — live", "Rispondi OK — in arrivo", "Chatbot"],
+    id: "003", name: "Agenti AI Vocali e Conversazionali", tags: ["Chiama OK — live", "Rispondi OK — in arrivo", "Chatbot", "Assistenti AI"],
     desc: "Progetto e sviluppo agenti AI conversazionali, vocali e testuali, per automatizzare vendita e assistenza clienti. Chiama OK, la piattaforma che ho creato, gestisce cold calling su liste di contatti con script anti-obiezione e conoscenza aziendale (RAG), fissando appuntamenti in calendario tramite un numero locale dedicato — oggi in produzione. In arrivo Rispondi OK, la segreteria AI per prenotazioni, ordini e informazioni. Sviluppo anche chatbot e assistenti testuali su misura per siti web e canali di supporto.",
   },
   {
-    id: "004", name: "Previsioni AI", tags: ["ML", "Forecast", "Algoritmi"],
+    id: "004", name: "Previsioni AI", tags: ["ML", "Forecast", "Algoritmi", "Demand Planning"],
     desc: "Utilizzo modelli di machine learning calibrati sui tuoi dati storici per prevedere vendite future, picchi di domanda e fabbisogni di magazzino. Smetterai di reagire agli eventi e inizierai ad anticiparli. I miei algoritmi si aggiornano continuamente e migliorano nel tempo, diventando sempre più precisi man mano che raccolgono dati sulla tua realtà.",
   },
   {
-    id: "005", name: "Dashboard e Data Analytics", tags: ["KPI", "Real-time BI", "Dashboard custom"],
+    id: "005", name: "Dashboard e Data Analytics", tags: ["KPI", "Real-time BI", "Dashboard custom", "Business Intelligence"],
     desc: "Trasformo i dati grezzi della tua azienda in informazioni azionabili. Analizzo vendite, comportamenti, flussi operativi e KPI per scoprire pattern nascosti, sprechi non visibili e opportunità di crescita — con analisi sempre contestualizzate al tuo settore e ai tuoi obiettivi, non report standard. Progetto poi dashboard interattive che aggregano in un unico punto tutti i dati che contano — vendite, magazzino, produzione, clienti — aggiornate in tempo reale, accessibili da qualsiasi dispositivo e capite al primo sguardo: niente tabelle incomprensibili, solo le metriche giuste, visualizzate nel modo più chiaro per il tuo team.",
   },
 ];

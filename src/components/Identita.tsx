@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 import AnnalyticLogo from "./ui/AnnalyticLogo";
-import SectionBackground from "./ui/SectionBackground";
+import NetworkBackground from "./ui/NetworkBackground";
 import { IDENTITY_PARAGRAPHS, IDENTITY_STATS, IDENTITY_PILLS } from "../data/content";
 
 export default function Identita() {
   return (
     <section id="identita" className="relative grid grid-cols-1 lg:grid-cols-2" style={{ background: "var(--navy)" }}>
-      <SectionBackground variant="dark" />
+      <NetworkBackground variant="dark" density="ambient" />
       {/* Colonna sinistra — visual */}
       <div
         className="relative z-10 flex flex-col items-center justify-center gap-12 p-16 lg:p-20"

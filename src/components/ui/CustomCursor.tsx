@@ -34,7 +34,7 @@ export default function CustomCursor() {
       if (!ringRef.current) return;
       ringRef.current.style.width       = "48px";
       ringRef.current.style.height      = "48px";
-      ringRef.current.style.borderColor = "rgba(30,46,79,0.6)";
+      ringRef.current.style.borderColor = "rgba(255,255,255,1)";
       ringRef.current.style.marginLeft  = "-8px";
       ringRef.current.style.marginTop   = "-8px";
     };
@@ -43,7 +43,7 @@ export default function CustomCursor() {
       if (!ringRef.current) return;
       ringRef.current.style.width       = "32px";
       ringRef.current.style.height      = "32px";
-      ringRef.current.style.borderColor = "rgba(30,46,79,0.25)";
+      ringRef.current.style.borderColor = "rgba(255,255,255,0.85)";
       ringRef.current.style.marginLeft  = "0px";
       ringRef.current.style.marginTop   = "0px";
     };
@@ -74,8 +74,9 @@ export default function CustomCursor() {
         ref={dotRef}
         style={{
           position: "fixed", width: 6, height: 6,
-          background: "var(--navy)", borderRadius: "50%",
+          background: "#ffffff", borderRadius: "50%",
           pointerEvents: "none", zIndex: 9999,
+          mixBlendMode: "difference",
           transition: "transform 0.08s",
         }}
       />
@@ -83,8 +84,9 @@ export default function CustomCursor() {
         ref={ringRef}
         style={{
           position: "fixed", width: 32, height: 32,
-          border: "1.5px solid rgba(30,46,79,0.25)", borderRadius: "50%",
+          border: "1.5px solid rgba(255,255,255,0.85)", borderRadius: "50%",
           pointerEvents: "none", zIndex: 9998,
+          mixBlendMode: "difference",
           transition: "width 0.22s, height 0.22s, border-color 0.22s, margin 0.22s",
         }}
       />
