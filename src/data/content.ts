@@ -113,7 +113,7 @@ export const CONTACTS = {
   pec:       "annalytics@pec.it",
   linkedin:  "https://www.linkedin.com/company/annalytics-ai",
   instagram: "https://www.instagram.com/annalytics.it",
-  vat:       "P.IVA 04600161024",
+  vat:       "P.IVA 04601610241",
 };
 
 export const FORM_SERVICES = [

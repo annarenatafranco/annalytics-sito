@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HERO_ROLES, HERO_SUB, HERO_STATS } from "../data/content";
 import NetworkBackground from "./ui/NetworkBackground";
@@ -6,10 +6,24 @@ import logoLungoGrigio from "../assets/logo/annalytics-logo-lungo-grigio.png";
 
 export default function Hero() {
   const [roleIdx, setRoleIdx] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [heroInView, setHeroInView] = useState(true);
 
   useEffect(() => {
     const id = setInterval(() => setRoleIdx(i => (i + 1) % HERO_ROLES.length), 2200);
     return () => clearInterval(id);
+  }, []);
+
+  // Mostra l'indicatore "Scroll" solo mentre la Hero è (anche parzialmente) in vista
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroInView(entry.isIntersecting),
+      { threshold: 0 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const fadeUp = (delay: number) => ({
@@ -19,7 +33,8 @@ export default function Hero() {
   });
 
   return (
-    <section id="hero" className="min-h-screen flex flex-col justify-center relative overflow-hidden" style={{ background: "var(--navy)" }}>
+    <>
+    <section ref={sectionRef} id="hero" className="min-h-screen flex flex-col justify-center relative overflow-hidden" style={{ background: "var(--navy)" }}>
       <NetworkBackground variant="dark" density="prominent" />
 
       <div className="relative z-10 flex justify-center px-6 pt-20 lg:pt-0 mb-12 lg:mb-16">
@@ -89,13 +104,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
-        <span className="font-body font-medium uppercase" style={{ fontSize: "10px", letterSpacing: "0.28em", color: "var(--muted-light)" }}>Scroll</span>
-        <div className="w-px h-9 relative overflow-hidden" style={{ background: "var(--border-dark)" }}>
-          <div className="absolute inset-0" style={{ background: "var(--silver)", animation: "scroll-down 1.4s ease infinite" }} />
-        </div>
-      </div>
-
       <style>{`
         .hero-stat-card:hover {
           border-color: var(--silver);
@@ -105,5 +113,16 @@ export default function Hero() {
         }
       `}</style>
     </section>
+
+    <div
+      className="fixed bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
+      style={{ opacity: heroInView ? 1 : 0, pointerEvents: heroInView ? "auto" : "none", transition: "opacity 0.4s ease" }}
+    >
+      <span className="font-body font-medium uppercase" style={{ fontSize: "10px", letterSpacing: "0.28em", color: "rgba(220,220,218,0.75)" }}>Scroll</span>
+      <div className="w-px h-9 relative overflow-hidden" style={{ background: "var(--border-dark)" }}>
+        <div className="absolute inset-0" style={{ background: "var(--silver)", animation: "scroll-down 1.4s ease infinite" }} />
+      </div>
+    </div>
+    </>
   );
 }

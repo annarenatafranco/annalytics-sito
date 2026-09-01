@@ -58,7 +58,7 @@ export default function Footer() {
 
       <div style={{ position: "relative", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1.5rem", padding: "2rem 3rem 0", borderTop: "1px solid var(--border-dark)" }}>
         <img src={logoLungoGrigio} alt="Annalytics" style={{ height: 34, width: "auto", display: "block" }} />
-        <nav style={{ display: "flex", gap: "1.75rem" }}>
+        <nav style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.5rem 1.75rem" }}>
           {NAV_ITEMS.map((item) => (
             <button key={item.id} onClick={() => goTo(item.id)} className="font-body" style={{ fontWeight: 500, fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.10em", color: "var(--muted-light)", cursor: "none", background: "none", border: "none", transition: "color 0.2s" }} onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "var(--silver)"; }} onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "var(--muted-light)"; }}>{item.label}</button>
           ))}

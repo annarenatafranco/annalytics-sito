@@ -52,6 +52,7 @@ export default function ContattoForm() {
             <div className="flex flex-col gap-5">
               {[
                 { lbl: "Email diretta", val: CONTACTS.email,     href: `mailto:${CONTACTS.email}` },
+                { lbl: "PEC",           val: CONTACTS.pec,       href: `mailto:${CONTACTS.pec}` },
                 { lbl: "Telefono",      val: CONTACTS.phone,     href: `tel:${CONTACTS.phone}` },
                 { lbl: "LinkedIn",      val: "Annalytics AI",    href: CONTACTS.linkedin },
                 { lbl: "Instagram",     val: "@annalytics.it",   href: CONTACTS.instagram },
