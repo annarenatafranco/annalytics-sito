@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buono regalo Annalytics</title>
+<meta name="description" content="Poche domande per preparare le tue ore di consulenza e formazione sull'intelligenza artificiale.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dcdcda">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap">
+<style>
+:root{color-scheme:light;--blu:#1e2e4f;--grigio:#dcdcda;--linea:#1e2e4f80}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--grigio);color:var(--blu);font:400 16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+header{overflow:hidden;padding:28px 24px 0;max-width:640px;margin:auto}
+header svg{display:block;width:150px;height:auto;margin-left:auto}
+h1,h2{font-family:"Pinyon Script",cursive;font-weight:400;margin:0}
+h1{font-size:clamp(84px,27vw,168px);line-height:.72;padding:.3em 0 .32em;margin-left:-.04em}
+h1 span{display:block;white-space:nowrap}
+h1 span+span{text-align:right;margin:.12em -.06em 0 0}
+main{max-width:640px;margin:auto;padding:0 24px 64px}
+.intro{margin:0 0 44px;max-width:34em}
+.intro p{margin:0 0 14px}
+.intro strong{font-weight:600}
+fieldset,.campo{border:0;padding:0;margin:0 0 40px}
+legend,label.t{display:block;padding:0;font-weight:600;font-size:17px;line-height:1.4;margin-bottom:4px}
+.nota{margin:0 0 10px;font-size:14px}
+legend+.scelte{margin-top:12px}
+.scelte{display:grid;gap:8px}
+.scelte label{position:relative;display:flex;align-items:center;min-height:50px;padding:11px 16px;border:1px solid var(--linea);cursor:pointer;line-height:1.35}
+.scelte input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.scelte label:has(:checked){background:var(--blu);border-color:var(--blu);color:#fff}
+.scelte label:has(:focus-visible){outline:2px solid var(--blu);outline-offset:3px}
+@media(min-width:560px){.due{grid-template-columns:1fr 1fr}}
+input.r,textarea{display:block;width:100%;border:0;border-bottom:1px solid var(--blu);border-radius:0;background:none;color:inherit;font:inherit;padding:10px 0;min-height:48px}
+textarea{resize:vertical;min-height:84px;field-sizing:content}
+#campo-altro{margin-top:18px}
+#altri{min-height:48px}
+input.r:focus,textarea:focus{outline:0;box-shadow:0 2px 0 var(--blu)}
+.trappola{position:absolute;left:-9999px}
+button{width:100%;min-height:56px;border:0;border-radius:0;background:var(--blu);color:#fff;font:600 16px Montserrat,Arial,sans-serif;cursor:pointer}
+button:focus-visible{outline:2px solid var(--blu);outline-offset:3px}
+button:disabled{opacity:.6;cursor:default}
+.privacy{font-size:14px;margin:18px 0 0}
+.errore{margin:18px 0 0;padding:14px 16px;background:#fff;border:1px solid #a3222b;color:#8c1a22}
+a{color:inherit}
+#grazie{padding:20px 0 40px}
+#grazie h2{font-size:clamp(84px,26vw,150px);line-height:1;margin-bottom:12px}
+#grazie:focus{outline:0}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="636 488 1172 278" role="img" aria-label="Annalytics" fill="#1e2e4f" stroke="#1e2e4f" stroke-miterlimit="10"><g id="A"> <g> <path stroke-width="0" d="M864.77,762.06s38.58-7.56,24.87-46.94c-12.73-36.53-83.01-233.16-93.11-261.39-.67-1.86.32-3.9,2.19-4.54h0c1.97-.67,4.11.35,4.81,2.31l94.48,260.59s10.76,34.18,40.59,49.98h-73.84Z"/> <path stroke-width="0" d="M864.77,762.06c18.55-5.54,29.89-19.94,24.58-39.48-1.64-6.43-8.93-23.55-11.36-30.14-5.33-13.44-10.44-26.96-15.65-40.43-14.95-38.61-31.37-82.69-45.79-121.7-6.8-18.54-19.36-52.92-25.97-71.25,0,0-.92-2.55-.92-2.55l-.13-.37c-1.85-5,.55-11.03,5.36-13.38,5.92-3.16,13.79.12,15.76,6.52,28.87,78.99,58.3,161.89,85.27,241.48,3.66,10.06,6.23,20.28,10.67,30.04,4.35,9.41,10.14,18.24,17.29,25.75,4.74,5.02,10.15,9.4,16.13,12.89,0,0,10.19,5.95,10.19,5.95,0,0-11.58-.36-11.58-.36-24.18-.58-49.76-2.95-73.84-2.97h0ZM864.77,762.06c24.4.1,49.54-2.26,73.84-2.97,0,0-1.39,5.59-1.39,5.59-13.55-6.72-24.71-17.63-32.98-30.18-4.2-6.37-7.71-12.9-10.49-20.08,0,0-7.86-20.24-7.86-20.24-29.43-76.14-59.25-156.58-86.93-233.45,0,0-1.84-5.09-1.84-5.09,0,0-.46-1.27-.46-1.27l-.11-.32c.54,1.57,2.19,2.53,3.8,2.35,2.98-.32,3.76-3.54,3.27-4.86,6.86,19.49,18.95,54.3,25.83,74.21,13.51,39.4,28.62,83.84,41.47,123.27,6.56,19.87,13.67,41.83,20.05,61.87,1.1,3.37,2.24,7.05,2.91,10.75,3.92,21.28-8.37,36.45-29.1,40.45h0Z"/> </g> <path id="stellina" stroke-width="2" d="M763.45,605.71s-12.15-3.64-17.63-13.57c-5.48-9.94-1.95-21.92-1.95-21.92,0,0-3.8,11.97-13.83,17.31-10.02,5.33-22.31,1.93-22.31,1.93,0,0,13,5.1,17.67,13.56,4.67,8.46,1.91,21.94,1.91,21.94,0,0,3.65-11.9,13.82-17.32,10.17-5.41,22.32-1.91,22.32-1.91Z"/> <g> <path stroke-width="0" d="M639.19,762.13h94.03s-52.45-10.07-35.8-55.5c-4.01,8.01-11.22,20.25-22.41,31.7-9.15,9.37-20.95,18.22-35.82,23.8Z"/> <path stroke-width="0" d="M640.22,761.72c31.41-.87,61.59-1.68,92.99-1.16,0,0-.3,3.11-.3,3.11-18.63-4.24-38.97-17.22-39.71-38.19-.22-6.59,1.17-13.08,3.44-19.13,0,0,1.49.64,1.49.64-12.37,24.01-32.27,45.13-57.92,54.72h0ZM637.97,762.61c26.31-9.7,46.57-31.52,58.72-56.34,0,0,1.49.64,1.49.64-2.11,5.95-3.3,12.24-2.97,18.46.88,16.44,14.78,27.54,29.34,32.64,5.82,2.36,17.54,4.22,23.71,5.55-36.4.62-73.92.18-110.29-.95h0Z"/> </g> </g> <g id="NNALYTICS"> <path stroke-width="2.69" d="M1543.88,650.85v36.68c-.57-10.97-5.24-36.68-36.82-36.68h36.82Z"/> <g> <path stroke-width="3.25" d="M1713.13,761.08c-18.74-1.43-40.4,3.98-57.59-5.5-41.74-22.99-33.12-97.64,14.95-104.66l4.86-.03c-7.13.75-12.49,3.87-17.06,11.81-11.21,19.5-11.61,64.83-1.12,84.68,6.62,12.54,15.3,14.41,28.39,13.16,7.4-.72,12.44-7.27,13.31-14.7-.27,8.37,6.74,14.53,14.26,15.25Z"/> <path stroke-width="3.25" d="M1683.94,650.9c-.31-.02-.61-.04-.91-.06l30.09-.2c-7.39.51-14.45,6.82-14.26,14.97-1.42-8.77-6.34-14.03-14.92-14.7Z"/> </g> <path stroke-width="2.18" d="M1508.98,650.6v98.59c0,1.26,2.13,6.48,3.4,7.55,3.8,3.19,15.71,5.51,15.71,5.51h-57.33s14.61-2.63,17.51-8.13c.26-.5,1.6-4.68,1.6-4.94v-98.59h19.11Z"/> <g> <path stroke-width="2.18" d="M1366.56,762.14s13.1-7.85,13.56-17.04c.59-11.58-.2-24.39-.34-36-6.75-17.77-13.35-35.81-20.78-53.15-1.66-2.28-3.6-4.44-6.14-4.94l-4.18-.66h22.37c2.97.44,6.43,3.48,8.11,6.5l17.82,45.67c2.13,14.34-.12,30.09.8,44.58.52,8.17,12.06,15.04,12.06,15.04h-43.27Z"/> <path stroke-width="2.18" d="M1441.44,650.47l-6.38,1.16c-11.06,3.06-19.76,12.85-25.85,26.21,1.89-5.92,2.3-11.5.41-17.6-.89-2.86-5.91-6.86-8.44-8.73-.88-.65-1.46-1.04-1.46-1.04h41.72Z"/> </g> <g> <path stroke-width="2.18" d="M1769.13,650.31l-6.33.92c-10.24,2.67-14.89,15.06-10.07,24.07,6.02,11.24,30.48,16.88,41.75,24.31,18.97,12.5,20.72,37.1,3.45,51.92-7.69,6.6-17.68,9.89-27.79,10.54-.33.02,3.01-.57,5.28-.98,19.32-3.51,25.97-27.4,9.94-39.58-19.33-14.69-58.94-15.06-50.94-50.48,3.55-15.69,19.98-21.23,34.71-20.71Z"/> <path stroke-width="2.18" d="M1735.77,731.73s10.83,29.6,26.52,30.18c-4.91.27-10.02-.61-14.7-2.1-2.44-.77-6.47-3.22-8.76-2.75-.72.15-1.8.88-2.16,1.52s-.24,1.73-.89,2.07v-28.92Z"/> <path stroke-width="2.18" d="M1801.93,680.48s-10.45-29.42-26.53-30.03c5.54-.34,11.19.87,16.4,2.66,1.44.5,4.48,2.18,5.69,2.27,1.71.13,3.64-1.23,3.86-2.93l.57,28.04Z"/> </g> <polygon stroke-width="2.18" points="1184.93 650.38 1173.32 650.38 1168.41 666.07 1204.58 762.48 1226.46 762.48 1184.93 650.38"/> <path stroke-width=".82" d="M1099.38,685.8c0-21.7-25.53-35.4-25.53-35.4h51.06s-25.51,13.61-25.53,35.4Z"/> <path stroke-width="2.18" d="M918.11,650.6s12.85,4.08,18.77,12.01c5.92,7.93,71.79,99.64,71.79,99.64h5.34l.58-29.06-60.09-82.59h-36.4Z"/> <path stroke-width="2.18" d="M1002.94,650.19s12.84,4.1,18.76,12.05c5.92,7.96,71.73,99.98,71.73,99.98h5.34l.58-29.16-60.04-82.87h-36.37Z"/> <path stroke-width="2.18" d="M1114.07,762.22h53.01s-29.57-5.67-20.18-31.29c-4.11,8.21-14.19,24.29-32.82,31.29Z"/> <path stroke-width="2.69" d="M1491.79,650.85c-31.57,0-36.25,25.69-36.81,36.68v-36.68h36.81Z"/> <path stroke-width="2.18" d="M1542.48,687.53s-4.89-34.26-33.5-34.26v-1.95h33.87l-.37,36.21Z"/> <path stroke-width="2.18" d="M1455.36,687.53s4.89-34.26,33.5-34.26v-1.95h-33.87l.37,36.21Z"/> <path stroke-width="0" d="M1291.44,649.8l-.06,5.23c-2.53,1.53-6.05,1.38-8.42,3.15-3.04,2.27-2.08,6.33-2.75,9.72l.02,95.48h-29.78l.19-5.3c6.17-3.42,9.7-1.02,10.27-9.95,1.74-27.21-1.33-56.46-.02-83.87-.69-7.98-4.66-6.53-10.37-9.23l-.07-5.23h40.99Z"/> <path stroke-width="0" d="M1609.68,757.41c-5.61-2.7-9.51-1.25-10.18-9.23,0,0-.03-2.1-.06-3.2l-18.92-.42s.28,7.43-2.7,9.7c-2.32,1.77-5.79,1.61-8.27,3.15l-.06,5.23h40.26l-.06-5.23Z"/> <path stroke-width="0" d="M1609.69,654.98c-5.61,2.7-9.51,1.25-10.18,9.23,0,0-.03,2.1-.06,3.2l-18.92.42s.28-7.43-2.7-9.7c-2.32-1.77-5.79-1.61-8.27-3.15l-.06-5.23h40.26l-.06,5.23Z"/> <path stroke-width="0" d="M1331.37,724.78v38.03l-.58.57h-39.83l-.58-.57v-6.31h10.25c2.05,0,6.79-1.84,8.71-2.86,11.4-6.1,10.28-19.2,16.62-28.86h5.41Z"/> <polygon stroke-width="0" points="1580.52 745.28 1580.52 664.79 1599.43 664.79 1599.43 748.92 1580.52 748.92 1580.52 745.28"/> </g></svg>
+<h1 id="titolo" aria-label="Buono regalo"><span aria-hidden="true">buono</span><span aria-hidden="true">regalo</span></h1>
+</header>
+<main>
+<form id="modulo" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="titolo">
+  <div class="intro">
+    <p>Hai ricevuto delle ore di consulenza e formazione sull’intelligenza artificiale. Queste domande ci aiutano a prepararle su misura per te. Bastano pochi minuti.</p>
+    <p><strong>Lavoreremo con Claude</strong>, l’assistente di Anthropic. Imparerai a usarlo e, se ti serve, lo prepareremo per il tuo lavoro: potrà seguire le tue istruzioni nelle attività che ripeti, collegarsi agli strumenti che usi già e aiutarti a creare documenti o piccole app.</p>
+  </div>
+
+  <input type="hidden" name="access_key" value="c39d6be8-b639-48ec-b12b-43eda1d07f33">
+  <input type="hidden" name="subject" value="Buono regalo: nuovo questionario">
+  <input type="hidden" name="Modulo" value="Questionario buono regalo">
+  <input type="hidden" name="from_name" value="Questionario buono regalo">
+  <input class="trappola" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <fieldset>
+    <legend>Quanto usi oggi l’intelligenza artificiale?</legend>
+    <div class="scelte">
+      <label><input type="radio" name="Esperienza" value="Mai o quasi mai" required>Mai o quasi mai</label>
+      <label><input type="radio" name="Esperienza" value="Ogni tanto, per cose semplici">Ogni tanto, per cose semplici</label>
+      <label><input type="radio" name="Esperienza" value="Spesso, e vorrei usarla meglio">Spesso, e vorrei usarla meglio</label>
+      <label><input type="radio" name="Esperienza" value="Ogni giorno, cerco qualcosa di avanzato">Ogni giorno, cerco qualcosa di avanzato</label>
+    </div>
+  </fieldset>
+
+  <div class="campo">
+    <label class="t" for="lavoro">Di cosa ti occupi?</label>
+    <input class="r" id="lavoro" name="Lavoro" maxlength="200" required>
+  </div>
+
+  <div class="campo">
+    <label class="t" for="attivita">Quali attività ti portano via più tempo?</label>
+    <p class="nota" id="n-attivita">Per esempio email, preventivi, report o appuntamenti.</p>
+    <textarea id="attivita" name="Attività che portano via tempo" rows="3" aria-describedby="n-attivita" required></textarea>
+  </div>
+
+  <fieldset>
+    <legend>Quanto tempo ci dedichi ogni settimana?</legend>
+    <div class="scelte due">
+      <label><input type="radio" name="Tempo a settimana" value="Meno di 2 ore">Meno di 2 ore</label>
+      <label><input type="radio" name="Tempo a settimana" value="Da 2 a 5 ore">Da 2 a 5 ore</label>
+      <label><input type="radio" name="Tempo a settimana" value="Da 5 a 10 ore">Da 5 a 10 ore</label>
+      <label><input type="radio" name="Tempo a settimana" value="Più di 10 ore">Più di 10 ore</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Come vorresti che Claude ti aiutasse in queste attività?</legend>
+    <p class="nota">Puoi scegliere più risposte.</p>
+    <div class="scelte due">
+      <label><input type="checkbox" name="Cosa farne" value="Velocizzarle, mentre io controllo">Velocizzarle, mentre io controllo</label>
+      <label><input type="checkbox" name="Cosa farne" value="Imparare a svolgerle a modo mio">Imparare a svolgerle a modo mio</label>
+      <label><input type="checkbox" name="Cosa farne" value="Farle in automatico, a orari fissi">Farle in automatico, a orari fissi</label>
+      <label><input type="checkbox" name="Cosa farne" value="Ripensarle da capo insieme a me">Ripensarle da capo insieme a me</label>
+      <label><input type="checkbox" name="Cosa farne" value="Non lo so ancora">Non lo so ancora</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Con quali strumenti lavori oggi?</legend>
+    <p class="nota">Puoi scegliere più risposte.</p>
+    <div class="scelte due">
+      <label><input type="checkbox" name="Strumenti" value="Gmail e Google Drive">Gmail e Google Drive</label>
+      <label><input type="checkbox" name="Strumenti" value="Outlook e Microsoft 365">Outlook e Microsoft 365</label>
+      <label><input type="checkbox" name="Strumenti" value="Excel o Fogli Google">Excel o Fogli Google</label>
+      <label><input type="checkbox" name="Strumenti" value="Canva">Canva</label>
+      <label><input type="checkbox" name="Strumenti" value="Gestionale o CRM">Gestionale o CRM</label>
+      <label><input type="checkbox" name="Strumenti" value="WhatsApp">WhatsApp</label>
+      <label><input type="checkbox" name="Strumenti" value="Carta e penna">Carta e penna</label>
+      <label><input type="checkbox" id="altro" name="Strumenti" value="Altro" aria-controls="campo-altro">Altro</label>
+    </div>
+    <div id="campo-altro" hidden>
+      <label class="t" for="altri">Quali altri strumenti usi?</label>
+      <textarea id="altri" name="Altri strumenti" rows="1" disabled></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Cosa ti piacerebbe fare con Claude?</legend>
+    <p class="nota">Puoi scegliere più risposte.</p>
+    <div class="scelte due">
+      <label><input type="checkbox" name="Interessi" value="Scrivere testi ed email nel mio stile">Scrivere testi ed email nel mio stile</label>
+      <label><input type="checkbox" name="Interessi" value="Riassumere documenti e fare ricerche">Riassumere documenti e fare ricerche</label>
+      <label><input type="checkbox" name="Interessi" value="Analizzare dati e fogli Excel">Analizzare dati e fogli Excel</label>
+      <label><input type="checkbox" name="Interessi" value="Preparare documenti e presentazioni">Preparare documenti e presentazioni</label>
+      <label><input type="checkbox" name="Interessi" value="Collegarlo a posta, calendario e file">Collegarlo a posta, calendario e file</label>
+      <label><input type="checkbox" name="Interessi" value="Avere un assistente che conosce il mio lavoro">Avere un assistente che conosce il mio lavoro</label>
+      <label><input type="checkbox" name="Interessi" value="Creare una piccola app su misura">Creare una piccola app su misura</label>
+      <label><input type="checkbox" name="Interessi" value="Non lo so ancora">Non lo so ancora</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Hai già un account Claude?</legend>
+    <div class="scelte due">
+      <label><input type="radio" name="Account Claude" value="No">No</label>
+      <label><input type="radio" name="Account Claude" value="Sì, gratuito">Sì, gratuito</label>
+      <label><input type="radio" name="Account Claude" value="Sì, a pagamento">Sì, a pagamento</label>
+      <label><input type="radio" name="Account Claude" value="Non lo so">Non lo so</label>
+    </div>
+  </fieldset>
+
+  <div class="campo">
+    <label class="t" for="obiettivo">Alla fine delle ore, cosa vorresti saper fare?</label>
+    <p class="nota" id="n-obiettivo">Facoltativo. Scrivi pure quanto vuoi, anche con esempi concreti.</p>
+    <textarea id="obiettivo" name="Obiettivo" rows="3" aria-describedby="n-obiettivo"></textarea>
+  </div>
+
+  <div class="campo">
+    <label class="t" for="nome">Come ti chiami?</label>
+    <input class="r" id="nome" name="name" maxlength="100" autocomplete="name" required>
+  </div>
+
+  <div class="campo">
+    <label class="t" for="email">A quale email possiamo scriverti?</label>
+    <input class="r" id="email" name="email" type="email" maxlength="200" autocomplete="email" required>
+  </div>
+
+  <button id="invia">Invia le risposte</button>
+  <p class="errore" id="errore" role="alert" hidden>Non siamo riusciti a inviare le risposte. Riprova tra poco, oppure scrivi a <a href="mailto:info@annalytics.it">info@annalytics.it</a>. Quello che hai scritto è ancora qui.</p>
+  <p class="privacy">Usiamo le risposte solo per preparare il tuo percorso e contattarti. Ci arrivano per email tramite il servizio Web3Forms. Per farle cancellare scrivi a <a href="mailto:info@annalytics.it">info@annalytics.it</a>.</p>
+</form>
+
+<section id="grazie" tabindex="-1" hidden>
+  <h2>grazie</h2>
+  <p>Abbiamo ricevuto le tue risposte. Ti scriviamo per fissare insieme il primo incontro.</p>
+</section>
+</main>
+<script>
+{
+  const modulo = document.getElementById('modulo');
+  const invia = document.getElementById('invia');
+  const errore = document.getElementById('errore');
+  const grazie = document.getElementById('grazie');
+
+  // "Altro" apre un campo libero; se viene tolto, il testo non viene inviato
+  const altro = document.getElementById('altro');
+  const altri = document.getElementById('altri');
+  const mostraAltri = () => {
+    document.getElementById('campo-altro').hidden = !altro.checked;
+    altri.disabled = !altro.checked;
+  };
+  altro.addEventListener('change', () => {
+    mostraAltri();
+    if (altro.checked) altri.focus();
+  });
+  mostraAltri();
+
+  // I campi liberi crescono con il testo, anche dove field-sizing non è supportato
+  for (const campo of modulo.querySelectorAll('textarea')) {
+    campo.addEventListener('input', () => {
+      campo.style.height = 'auto';
+      campo.style.height = `${campo.scrollHeight + 1}px`;
+    });
+  }
+
+  modulo.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dati = new FormData(modulo);
+    // Le scelte multiple vanno unite, altrimenti nell'email può restarne una sola
+    for (const nome of ['Interessi', 'Cosa farne', 'Strumenti']) {
+      dati.set(nome, dati.getAll(nome).join('; ') || 'Nessuna scelta');
+    }
+    invia.disabled = true;
+    invia.textContent = 'Invio in corso…';
+    errore.hidden = true;
+    try {
+      const res = await fetch(modulo.action, {
+        method: 'POST',
+        body: dati,
+        headers: { Accept: 'application/json' },
+      });
+      const esito = await res.json();
+      if (!res.ok || !esito.success) throw new Error('invio non riuscito');
+      modulo.hidden = true;
+      grazie.hidden = false;
+      grazie.focus();
+      scrollTo(0, 0);
+    } catch {
+      errore.hidden = false;
+    }
+    invia.disabled = false;
+    invia.textContent = 'Invia le risposte';
+  });
+}
+</script>
+</body>
+</html>
